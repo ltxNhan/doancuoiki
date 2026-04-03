@@ -1,0 +1,31 @@
+@model List<Favorite>
+@{
+    ViewData["Title"] = "Phòng đã lưu";
+}
+<section class="simple-page">
+    <div class="container pt-5 mt-5 pb-5">
+        <h1 class="section-title">Phòng đã lưu</h1>
+        <div class="property-grid mt-4">
+            @if (Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <a asp-controller="Properties" asp-action="Details" asp-route-id="@item.PropertyId" class="property-card card-link">
+                        <div class="card-img-wrap">
+                            <img src="@item.Property?.ImageUrl" alt="@item.Property?.Title" class="card-img" />
+                        </div>
+                        <div class="card-content">
+                            <div class="card-price">@item.Property?.PriceText<span>₫ /tháng</span></div>
+                            <h3 class="card-title">@item.Property?.Title</h3>
+                            <div class="card-address"><i class="ri-map-pin-2-line"></i> @item.Property?.Address</div>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info">Bạn chưa lưu phòng nào.</div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,66 @@
+@model PropertyFilterViewModel
+@{
+    ViewData["Title"] = "Tìm phòng";
+}
+<section class="listing-page">
+    <div class="container pt-5 mt-5 pb-5">
+        <div class="section-head mb-4">
+            <div>
+                <h1 class="section-title">Danh sách phòng</h1>
+                <p class="section-subtitle">Tìm phòng theo vị trí, loại nhà và mức giá phù hợp.</p>
+            </div>
+        </div>
+
+        <form asp-action="Index" method="get" class="filter-box mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <input name="location" value="@Model.Location" class="form-control" placeholder="Nhập vị trí..." />
+                </div>
+                <div class="col-md-3">
+                    <select name="categoryId" asp-items="Model.Categories" class="form-select">
+                        <option value="">Tất cả loại nhà</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select name="priceRange" class="form-select">
+                        <option value="">Tất cả mức giá</option>
+                        <option value="duoi-2" selected="@(Model.PriceRange == "duoi-2")">Dưới 2 triệu</option>
+                        <option value="2-5" selected="@(Model.PriceRange == "2-5")">2 - 5 triệu</option>
+                        <option value="tren-5" selected="@(Model.PriceRange == "tren-5")">Trên 5 triệu</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="property-grid">
+            @if (Model.Properties.Any())
+            {
+                @foreach (var item in Model.Properties)
+                {
+                    <a asp-action="Details" asp-route-id="@item.Id" class="property-card card-link">
+                        <div class="card-img-wrap">
+                            <img src="@item.ImageUrl" alt="@item.Title" class="card-img" />
+                        </div>
+                        <div class="card-content">
+                            <div class="card-price">@item.PriceText<span>₫ /tháng</span></div>
+                            <h3 class="card-title">@item.Title</h3>
+                            <div class="card-address"><i class="ri-map-pin-2-line"></i> @item.Address</div>
+                            <div class="card-features">
+                                <div class="feature"><i class="ri-layout-masonry-line"></i> @item.Area m²</div>
+                                <div class="feature"><i class="ri-hotel-bed-line"></i> @item.Beds giường</div>
+                                <div class="feature"><i class="ri-home-4-line"></i> @item.Category?.Name</div>
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info">Không tìm thấy phòng phù hợp.</div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,211 @@
+@{
+    ViewData["Title"] = "Dành cho chủ nhà";
+}
+
+<style>
+    main {
+        padding-top: 76px; /* Adjust based on navbar height */
+    }
+
+    .landlord-hero {
+        position: relative;
+        padding: 8rem 0 6rem;
+        background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80') center/cover no-repeat;
+        color: #fff;
+    }
+
+        .landlord-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.6) 100%);
+        }
+
+        .landlord-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+    .feature-card {
+        border: none;
+        border-radius: 1rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        background: #fff;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+    .feature-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        border-radius: 1rem;
+        background: rgba(13, 110, 253, 0.1);
+        color: #0d6efd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #0d6efd;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 auto 1.5rem;
+    }
+
+    .landlord-stats {
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="landlord-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 col-xl-6">
+                <span class="badge bg-primary px-3 py-2 mb-3 rounded-pill">Giải pháp cho chủ nhà</span>
+                <h1 class="display-4 fw-bold mb-4">Tối đa hóa lợi nhuận, tối thiểu thời gian quản lý</h1>
+                <p class="lead mb-4 text-light opacity-75">
+                    EasyRent giúp bạn tiếp cận hàng ngàn khách thuê tiềm năng, quản lý tin đăng dễ dàng và tự động hóa quy trình cho thuê chỉ trên một nền tảng duy nhất.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                        Đăng tin miễn phí <i class="ri-arrow-right-line ms-1"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-4">
+                        Tìm hiểu thêm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="landlord-stats py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <h2 class="display-5 fw-bold text-primary mb-2">2.5k+</h2>
+                <p class="text-muted mb-0">Chủ nhà đang tin dùng</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-5 fw-bold text-primary mb-2">10k+</h2>
+                <p class="text-muted mb-0">Tin đăng hoạt động</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-5 fw-bold text-primary mb-2">3 Ngày</h2>
+                <p class="text-muted mb-0">Thời gian trung bình có khách thuê</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 my-4">
+    <div class="container">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 class="fw-bold">Tại sao nên chọn EasyRent?</h2>
+            <p class="text-muted">Mang lại trải nghiệm cho thuê hiện đại, chuyên nghiệp và an toàn tuyệt đối cho tài sản của bạn.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="feature-card p-4 shadow-sm border text-center text-md-start">
+                    <div class="feature-icon-wrapper mx-auto mx-md-0">
+                        <i class="ri-group-line"></i>
+                    </div>
+                    <h5 class="fw-bold">Tiếp cận nhanh khách hàng</h5>
+                    <p class="text-muted mb-0">Tin đăng của bạn được tối ưu SEO và hiển thị nổi bật, giúp tiếp cận hàng ngàn người có nhu cầu thuê thực tế mỗi ngày.</p>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="feature-card p-4 shadow-sm border text-center text-md-start">
+                    <div class="feature-icon-wrapper mx-auto mx-md-0 text-success bg-success bg-opacity-10">
+                        <i class="ri-shield-check-line"></i>
+                    </div>
+                    <h5 class="fw-bold">Khách thuê uy tín</h5>
+                    <p class="text-muted mb-0">Hệ thống xác thực người dùng chặt chẽ giúp bạn an tâm hơn khi ký hợp đồng và giao chìa khóa cho khách thuê.</p>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="feature-card p-4 shadow-sm border text-center text-md-start">
+                    <div class="feature-icon-wrapper mx-auto mx-md-0 text-warning bg-warning bg-opacity-10">
+                        <i class="ri-dashboard-2-line"></i>
+                    </div>
+                    <h5 class="fw-bold">Quản lý tập trung</h5>
+                    <p class="text-muted mb-0">Dashboard trực quan giúp bạn theo dõi lượt xem tin, lịch hẹn xem nhà và phản hồi tin nhắn trong một nơi duy nhất.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5 bg-light">
+    <div class="container my-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Bắt đầu cực kỳ đơn giản</h2>
+            <p class="text-muted">Chỉ mất 3 phút để đưa tài sản của bạn lên hệ thống</p>
+        </div>
+
+        <div class="row g-4 position-relative">
+            <!-- Connector Line (Hidden on mobile) -->
+            <div class="d-none d-md-block position-absolute top-50 start-0 w-100 border-top border-2 border-primary" style="opacity: 0.2; transform: translateY(-50%); z-index: 0;"></div>
+
+            <!-- Step 1 -->
+            <div class="col-md-4 position-relative z-1">
+                <div class="text-center">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-bold">Tạo tài khoản</h5>
+                    <p class="text-muted px-3">Đăng ký làm chủ nhà hoàn toàn miễn phí chỉ với số điện thoại và email.</p>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="col-md-4 position-relative z-1">
+                <div class="text-center">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-bold">Đăng tin cho thuê</h5>
+                    <p class="text-muted px-3">Cập nhật hình ảnh, thông tin và giá thuê. Đội ngũ EasyRent sẽ duyệt tin nhanh chóng.</p>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="col-md-4 position-relative z-1">
+                <div class="text-center">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-bold">Chốt hợp đồng</h5>
+                    <p class="text-muted px-3">Nhận thông báo khi có người quan tâm, sắp xếp lịch xem nhà và ký hợp đồng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="py-5 text-center bg-primary text-white">
+    <div class="container my-4">
+        <h2 class="fw-bold mb-3">Sẵn sàng để tiếp cận hàng ngàn khách thuê?</h2>
+        <p class="lead mb-4 opacity-75">Gia nhập cộng đồng chủ nhà thông minh trên EasyRent ngay hôm nay.</p>
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-light btn-lg text-primary fw-bold px-5 rounded-pill shadow">
+            Tạo tin đăng đầu tiên
+        </a>
+    </div>
+</section>

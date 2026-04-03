@@ -1,0 +1,39 @@
+@model Property
+@{
+    ViewData["Title"] = "Chi tiết phòng";
+}
+<section class="detail-page">
+    <div class="container pt-5 mt-5 pb-5">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+                <img src="@Model.ImageUrl" alt="@Model.Title" class="detail-image" />
+            </div>
+            <div class="col-lg-5">
+                <div class="detail-card">
+                    <div class="card-price mb-2">@Model.PriceText<span>₫ /tháng</span></div>
+                    <h1 class="mb-3">@Model.Title</h1>
+                    <p class="text-muted"><i class="ri-map-pin-2-line"></i> @Model.Address</p>
+                    <div class="detail-info-grid">
+                        <div><strong>Loại nhà:</strong> @Model.Category?.Name</div>
+                        <div><strong>Diện tích:</strong> @Model.Area m²</div>
+                        <div><strong>Số giường:</strong> @Model.Beds</div>
+                        <div><strong>Điều hòa:</strong> @(Model.HasAirConditioner ? "Có" : "Không")</div>
+                        <div><strong>Wifi:</strong> @(Model.HasWifi ? "Có" : "Không")</div>
+                        <div><strong>Bãi xe:</strong> @(Model.HasParking ? "Có" : "Không")</div>
+                    </div>
+                    <hr />
+                    <p>@Model.Description</p>
+
+                    <div class="d-flex gap-2 flex-wrap mt-4">
+                        <form asp-action="ToggleFavorite" method="post">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline">Lưu tin</button>
+                        </form>
+                        <a asp-controller="Properties" asp-action="Index" class="btn btn-primary">Quay lại danh sách</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

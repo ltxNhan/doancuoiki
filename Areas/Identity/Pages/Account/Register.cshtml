@@ -1,0 +1,76 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+<section class="auth-page">
+    <div class="auth-wrap container">
+        <div class="auth-image" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1560184897-6f3b69b5d2b1?w=1200&q=80" alt="House image" />
+            <div class="image-overlay">
+                <h2>Chào mừng đến với EasyRent</h2>
+                <p>Đăng ký để quản lý tin đăng và tìm phòng nhanh chóng.</p>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="auth-brand">EasyRent</a>
+            <h1 class="auth-title">Tạo tài khoản</h1>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" novalidate role="form">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" aria-live="polite"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.FullName" class="form-control" placeholder="Họ và tên" autocomplete="name" autofocus />
+                    <label asp-for="Input.FullName">Họ và tên</label>
+                    <span asp-validation-for="Input.FullName" class="text-danger small" aria-live="polite"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" placeholder="Email" type="email" autocomplete="email" />
+                    <label asp-for="Input.Email">Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger small" aria-live="polite"></span>
+                </div>
+
+                <div class="form-floating mb-3 position-relative">
+                    <input asp-for="Input.Password" class="form-control" placeholder="Mật khẩu" type="password" autocomplete="new-password" id="passwordInput" />
+                    <label asp-for="Input.Password">Mật khẩu</label>
+                    <span asp-validation-for="Input.Password" class="text-danger small" aria-live="polite"></span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary position-absolute" style="right:0.5rem; top:0.6rem;" aria-label="Toggle password visibility" id="togglePassword">Hiện</button>
+                </div>
+
+                <div class="form-floating mb-4 position-relative">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="Xác nhận mật khẩu" type="password" autocomplete="new-password" id="confirmPasswordInput" />
+                    <label asp-for="Input.ConfirmPassword">Xác nhận mật khẩu</label>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small" aria-live="polite"></span>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-primary btn-lg mb-2">Đăng ký</button>
+
+                <div class="text-center small">
+                    Đã có tài khoản? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Đăng nhập</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Toggle password visibility
+        (function () {
+            const toggleBtn = document.getElementById('togglePassword');
+            const pwdInput = document.getElementById('passwordInput');
+            if (!toggleBtn || !pwdInput) return;
+
+            toggleBtn.addEventListener('click', function () {
+                const isPwd = pwdInput.getAttribute('type') === 'password';
+                pwdInput.setAttribute('type', isPwd ? 'text' : 'password');
+                toggleBtn.textContent = isPwd ? 'Ẩn' : 'Hiện';
+                toggleBtn.setAttribute('aria-pressed', isPwd ? 'true' : 'false');
+            });
+        })();
+    </script>
+}

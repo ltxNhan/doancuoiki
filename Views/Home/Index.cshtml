@@ -1,0 +1,123 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-2"></div>
+    <div class="container hero-content animate-up delay-1">
+        <h1 class="hero-title">
+            Tìm Kiếm Tổ Ấm <br /><span class="text-gradient">Chưa Bao Giờ Dễ Thế</span>
+        </h1>
+        <p class="hero-subtitle">
+            Nền tảng kết nối trực tiếp khách thuê và chủ nhà. Không phí môi giới, hàng ngàn lựa chọn được xác minh.
+        </p>
+
+        <form asp-controller="Properties" asp-action="Index" method="get" class="search-container animate-up delay-2">
+            <div class="search-block">
+                <label class="search-label"><i class="ri-map-pin-line"></i> Vị trí</label>
+                <input list="homeLocations" name="location" class="search-input" placeholder="Ví dụ: Quận 1, Thủ Đức..." value="@Model.SelectedLocation" />
+                <datalist id="homeLocations">
+                    @foreach (var loc in Model.Locations)
+                    {
+                        <option value="@loc.Value"></option>
+                    }
+                </datalist>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-block">
+                <label class="search-label"><i class="ri-building-4-line"></i> Phân loại</label>
+                <select name="categoryId" class="search-input" style="appearance:none; cursor:pointer">
+                    <option value="">Tất cả loại nhà</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Value">@c.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="search-divider d-none d-md-block"></div>
+
+            <div class="search-block">
+                <label class="search-label"><i class="ri-money-dollar-circle-line"></i> Mức giá</label>
+                <select name="priceRange" class="search-input" style="appearance:none; cursor:pointer">
+                    <option value="">Tất cả mức giá</option>
+                    <option value="duoi-2">Dưới 2 triệu</option>
+                    <option value="2-5">2 - 5 triệu</option>
+                    <option value="tren-5">Trên 5 triệu</option>
+                </select>
+            </div>
+
+            <button type="submit" class="search-btn" aria-label="Tìm kiếm">
+                <i class="ri-search-line"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="container" id="properties" style="padding-top:4rem; padding-bottom:4rem;">
+    <div class="section-head animate-up delay-2">
+        <div>
+            <h2 class="section-title">Phòng Trọ Nổi Bật</h2>
+            <p class="section-subtitle">Những căn phòng được yêu thích và đánh giá cao nhất hiện nay.</p>
+        </div>
+        <a asp-controller="Properties" asp-action="Index" class="btn btn-outline section-btn">Xem tất cả <i class="ri-arrow-right-line"></i></a>
+    </div>
+
+    <div class="property-grid">
+        @foreach (var item in Model.FeaturedProperties)
+        {
+            <a asp-controller="Properties" asp-action="Details" asp-route-id="@item.Id" class="property-card animate-up delay-1 card-link">
+                <div class="card-img-wrap">
+                    @if (item.IsVerified)
+                    {
+                        <div class="card-badge"><i class="ri-shield-star-fill" style="color:#f59e0b"></i> Đã xác minh</div>
+                    }
+                    else if (item.IsHot)
+                    {
+                        <div class="card-badge"><i class="ri-fire-fill" style="color:#ef4444"></i> Hot</div>
+                    }
+                    else if (item.IsPremium)
+                    {
+                        <div class="card-badge"><i class="ri-vip-crown-fill" style="color:var(--primary)"></i> Cao cấp</div>
+                    }
+                    <img src="@item.ImageUrl" alt="@item.Title" class="card-img" />
+                </div>
+                <div class="card-content">
+                    <div class="card-price">@item.PriceText<span>₫ /tháng</span></div>
+                    <h3 class="card-title">@item.Title</h3>
+                    <div class="card-address"><i class="ri-map-pin-2-line"></i> @item.Address</div>
+                    <div class="card-features">
+                        <div class="feature"><i class="ri-layout-masonry-line"></i> @item.Area m²</div>
+                        <div class="feature"><i class="ri-hotel-bed-line"></i> @item.Beds giường</div>
+                        <div class="feature"><i class="ri-wifi-line"></i> @(item.HasWifi ? "Wifi" : "Không wifi")</div>
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="container" id="landlord">
+    <div class="landlord-promo animate-up delay-1">
+        <div class="promo-content">
+            <h2 class="promo-title">Bạn Có Phòng/Nhà Cho Thuê?</h2>
+            <p class="promo-subtitle">Đăng tin chuyên nghiệp, quản lý tin đăng tập trung và tiếp cận khách thuê nhanh hơn.</p>
+            <ul class="promo-list">
+                <li><i class="ri-checkbox-circle-fill"></i> Quản lý đa thiết bị với dashboard riêng.</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Đăng tin nhanh với biểu mẫu trực quan.</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Phân quyền rõ ràng bằng Identity.</li>
+            </ul>
+            <div class="promo-actions">
+                <a asp-controller="Home" asp-action="Landlord" class="btn btn-outline btn-white">Tìm hiểu thêm</a>
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-white-text">Vào dashboard</a>
+            </div>
+        </div>
+        <div class="promo-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80" alt="Dashboard Chủ Nhà" class="promo-img" />
+        </div>
+    </div>
+</section>

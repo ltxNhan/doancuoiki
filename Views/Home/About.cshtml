@@ -1,0 +1,215 @@
+@{
+    ViewData["Title"] = "Giới thiệu";
+}
+
+<section class="hero about-hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="hero-title">Về EasyRent</h1>
+        <p class="hero-subtitle">Kết nối chủ nhà và người thuê — minh bạch, an toàn và dễ tiếp cận.</p>
+    </div>
+</section>
+
+<section class="container py-5 about-mission">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <h2>Sứ mệnh của chúng tôi</h2>
+            <p class="lead text-muted">
+                EasyRent ra đời để đơn giản hóa quá trình tìm kiếm và quản lý chỗ ở cho thuê.
+                Chúng tôi hướng tới trải nghiệm minh bạch, tự động hóa nhiều thao tác rườm rà và hỗ trợ cả người thuê
+                lẫn chủ nhà.
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li class="mb-2">
+                    <i class="ri-checkbox-circle-fill text-primary"></i> Danh sách đã xác minh, giảm rủi ro
+                    giả mạo.
+                </li>
+                <li class="mb-2">
+                    <i class="ri-checkbox-circle-fill text-primary"></i> Giao diện quản lý đơn giản cho chủ
+                    nhà.
+                </li>
+                <li class="mb-2">
+                    <i class="ri-checkbox-circle-fill text-primary"></i> Tìm kiếm nhanh theo vị trí, loại
+                    và mức giá.
+                </li>
+            </ul>
+
+            <div class="mt-4">
+                <a asp-controller="Home" asp-action="Landlord" class="btn btn-outline-primary me-2">Dành cho chủ nhà</a>
+                <a asp-controller="Properties" asp-action="Index" class="btn btn-primary">Tìm phòng ngay</a>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 about-card">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80" class="card-img-top"
+                     alt="EasyRent" />
+                <div class="card-body">
+                    <h5 class="card-title">Hãy để EasyRent giúp bạn</h5>
+                    <p class="card-text text-muted">
+                        Từ đăng tin, quản lý đến tương tác với khách thuê — tất cả trong một nền tảng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5 about-stats">
+    <div class="container">
+        <div class="row text-center gy-4">
+            <div class="col-md-4">
+                <h3 class="display-6">10k+</h3>
+                <p class="mb-0 text-muted">Tin đăng hoạt động</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="display-6">8k+</h3>
+                <p class="mb-0 text-muted">Người thuê hài lòng</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="display-6">2k+</h3>
+                <p class="mb-0 text-muted">Chủ nhà đang dùng</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 about-team-section">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2>Đội ngũ EasyRent</h2>
+        <p class="text-muted mb-0">Những con người đứng sau sản phẩm</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="team-card text-center p-3 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80"
+                     class="rounded-circle mb-3" alt="Member" width="100" height="100" />
+                <h5 class="mb-1">Nguyễn A</h5>
+                <p class="text-muted small mb-0">Founder & CEO</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="team-card text-center p-3 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80"
+                     class="rounded-circle mb-3" alt="Member" width="100" height="100" />
+                <h5 class="mb-1">Trần B</h5>
+                <p class="text-muted small mb-0">CTO</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="team-card text-center p-3 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80"
+                     class="rounded-circle mb-3" alt="Member" width="100" height="100" />
+                <h5 class="mb-1">Lê C</h5>
+                <p class="text-muted small mb-0">Product</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="team-card text-center p-3 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
+                     class="rounded-circle mb-3" alt="Member" width="100" height="100" />
+                <h5 class="mb-1">Phạm D</h5>
+                <p class="text-muted small mb-0">Support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 cta-section">
+    <div class="container text-center">
+        <h3>Bắt đầu ngay với EasyRent</h3>
+        <p class="text-muted mb-3">Đăng tin, quản lý và kết nối với khách thuê trong vài phút.</p>
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg">Vào dashboard</a>
+    </div>
+</section>
+
+<style>
+    main {
+        padding-top: 96px;
+    }
+
+    .about-hero {
+        position: relative;
+        min-height: auto !important;
+        padding: 7rem 0 4rem !important;
+        background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80') center/cover no-repeat;
+        color: #fff;
+        overflow: hidden;
+    }
+
+        .about-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .about-hero .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .about-hero .hero-title {
+            font-size: 3rem !important;
+            margin-bottom: 1rem !important;
+            color: #fff;
+        }
+
+        .about-hero .hero-subtitle {
+            margin-bottom: 0 !important;
+            color: rgba(255, 255, 255, 0.92) !important;
+        }
+
+    .about-mission h2,
+    .about-team-section h2 {
+        font-weight: 600;
+    }
+
+    .about-card {
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+        .about-card .card-img-top {
+            height: 320px;
+            object-fit: cover;
+        }
+
+    .about-stats {
+        background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%) !important;
+    }
+
+    .team-card {
+        border-radius: .75rem;
+        background: #fff;
+        height: 100%;
+    }
+
+        .team-card img {
+            object-fit: cover;
+        }
+
+    .cta-section {
+        background: linear-gradient(90deg, rgba(18, 102, 241, 0.07), rgba(18, 102, 241, 0.02));
+    }
+
+    @@media (max-width: 767px) {
+        main {
+            padding-top: 110px;
+        }
+
+        .about-hero {
+            padding: 6rem 0 3.5rem !important;
+        }
+
+            .about-hero .hero-title {
+                font-size: 1.8rem !important;
+            }
+
+            .about-hero .hero-subtitle {
+                font-size: 1rem !important;
+            }
+    }
+</style>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EasyRent</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar-easyrent" id="navbar">
+        <div class="container nav-container">
+            <a asp-controller="Home" asp-action="Index" class="logo">
+                <i class="ri-home-smile-fill logo-icon"></i> EasyRent
+            </a>
+
+            <ul class="nav-links">
+                <li><a asp-controller="Home" asp-action="Index" class="nav-link">Trang chủ</a></li>
+                <li><a asp-controller="Properties" asp-action="Index" class="nav-link">Tìm phòng</a></li>
+                <li><a asp-controller="Home" asp-action="Landlord" class="nav-link">Chủ nhà</a></li>
+                <li><a asp-controller="Home" asp-action="About" class="nav-link">Giới thiệu</a></li>
+                <li><a asp-controller="Home" asp-action="Contact" class="nav-link">Liên hệ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a asp-controller="Favorites" asp-action="Index" class="btn btn-outline d-none d-lg-inline-flex">Yêu thích</a>
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    @if (User.IsInRole("Admin") || User.IsInRole("Landlord"))
+                    {
+                        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline">Dashboard</a>
+                    }
+                }
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @if (TempData["Success"] is string success)
+        {
+            <div class="container mt-4 pt-5">
+                <div class="alert alert-success">@success</div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a asp-controller="Home" asp-action="Index" class="logo" style="margin-bottom:1rem;"><i class="ri-home-smile-fill logo-icon"></i> EasyRent</a>
+                <p class="footer-desc">Nền tảng thuê trọ hiện đại, minh bạch, an toàn cho người thuê và chủ nhà.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Khám phá</h4>
+                <div class="footer-links">
+                    <a asp-controller="Properties" asp-action="Index">Tìm phòng</a>
+                    <a asp-controller="Home" asp-action="Landlord">Dành cho chủ nhà</a>
+                    <a asp-controller="Favorites" asp-action="Index">Phòng đã lưu</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Thông tin</h4>
+                <div class="footer-links">
+                    <a asp-controller="Home" asp-action="About">Giới thiệu</a>
+                    <a asp-controller="Home" asp-action="Contact">Liên hệ</a>
+                    <a asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <div class="footer-links">
+                    <a href="#">Điều khoản</a>
+                    <a href="#">Chính sách bảo mật</a>
+                    <a href="#">Hotline: 1900 9999</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 EasyRent. All rights reserved.</div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

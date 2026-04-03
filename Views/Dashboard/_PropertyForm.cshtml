@@ -1,0 +1,71 @@
+@model Property
+<section class="simple-page">
+    <div class="container pt-5 mt-5 pb-5">
+        <div class="bg-white p-4 rounded-4 shadow-sm">
+            <h1 class="mb-4">@ViewData["Title"]</h1>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="CategoryId" class="form-label"></label>
+                        <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Area" class="form-label"></label>
+                        <input asp-for="Area" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Beds" class="form-label"></label>
+                        <input asp-for="Beds" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ImageUrl" class="form-label"></label>
+                        <input asp-for="ImageUrl" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="City" class="form-label"></label>
+                        <input asp-for="City" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="District" class="form-label"></label>
+                        <input asp-for="District" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                    </div>
+                    <div class="col-12 d-flex flex-wrap gap-3 mt-2">
+                        <div class="form-check"><input asp-for="HasAirConditioner" class="form-check-input" /><label asp-for="HasAirConditioner" class="form-check-label"></label></div>
+                        <div class="form-check"><input asp-for="HasWifi" class="form-check-input" /><label asp-for="HasWifi" class="form-check-label"></label></div>
+                        <div class="form-check"><input asp-for="HasParking" class="form-check-input" /><label asp-for="HasParking" class="form-check-label"></label></div>
+                        <div class="form-check"><input asp-for="IsVerified" class="form-check-input" /><label asp-for="IsVerified" class="form-check-label"></label></div>
+                        <div class="form-check"><input asp-for="IsHot" class="form-check-input" /><label asp-for="IsHot" class="form-check-label"></label></div>
+                        <div class="form-check"><input asp-for="IsPremium" class="form-check-input" /><label asp-for="IsPremium" class="form-check-label"></label></div>
+                        <div class="form-check"><input asp-for="IsAvailable" class="form-check-input" /><label asp-for="IsAvailable" class="form-check-label"></label></div>
+                    </div>
+                </div>
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <a asp-action="Index" class="btn btn-outline">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
